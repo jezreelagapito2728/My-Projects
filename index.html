@@ -501,7 +501,7 @@
 
         <article class="project-card" data-type="mobile">
           <div class="project-image-wrap">
-            <img src="https://raw.githubusercontent.com/jezreelagapito2728/My-Projects/refs/heads/Portfolio/Portfolio%20project%20photo/gigmarket.png" alt="Screenshot of the Service Marketplace App" width="1280" height="720" loading="lazy" decoding="async">
+            <img src="https://raw.githubusercontent.com/jezreelagapito2728/My-Projects/refs/heads/Portfolio/Portfolio%20project%20photo/gigmarket.png" alt="Screenshot of the Service Marketplace App Consumer" width="1280" height="720" loading="lazy" decoding="async">
             <div class="img-placeholder" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
               Preview unavailable
@@ -509,13 +509,30 @@
           </div>
           <div class="project-body">
             <p class="project-type">Mobile App</p>
-            <h3 class="project-name">Service Marketplace App</h3>
-            <p class="project-desc">Created a <strong>two-sided service marketplace app in Flutter</strong> connecting customers with temporary service providers (repairs, household help, and more). Customers can post requests, browse rated profiles, hire providers, and pay securely via escrow. Providers can build skill profiles, bid on jobs, receive AI-matched opportunities, chat with clients, submit proof of work, and receive payment upon approval.</p>
-            <ul class="tags" aria-label="Technologies">
-              <li class="tag">Flutter</li><li class="tag">Escrow</li><li class="tag">AI Matching</li><li class="tag">Real-time Chat</li>
-            </ul>
-            <div class="project-footer">
-              <span class="link-visit is-disabled" aria-disabled="true">Link coming soon</span>
+            <h3 class="project-name">Service Marketplace App Consumer</h3>
+            <p class="project-desc">Created a <strong>two-sided service marketplace app in Flutter</strong> connecting customers with temporary service providers (repairs, household help, and more). Customers can post requests, browse rated profiles, hire providers, and pay securely via escrow.</p>
+            <ul class="tags" aria-label="Technologies"><li class="tag">Flutter</li><li class="tag">Escrow</li><li class="tag">Real-time Chat</li></ul>
+            <div class="project-footer" style="display:flex;gap:20px;flex-wrap:wrap">
+              <a class="link-visit" href="https://play.google.com/store/apps/details?id=com.xreate.gigconsumer&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Play<span class="sr-only"> for Consumer app (opens in a new tab)</span></a><a class="link-visit" href="https://apps.apple.com/us/app/gig-market-ph/id6759483945" target="_blank" rel="noopener noreferrer">App Store<span class="sr-only"> for Consumer app (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-type="mobile">
+          <div class="project-image-wrap">
+            <img src="https://raw.githubusercontent.com/jezreelagapito2728/My-Projects/refs/heads/Portfolio/Portfolio%20project%20photo/gigmarket.png" alt="Screenshot of the Service Marketplace App Provider" width="1280" height="720" loading="lazy" decoding="async">
+            <div class="img-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              Preview unavailable
+            </div>
+          </div>
+          <div class="project-body">
+            <p class="project-type">Mobile App</p>
+            <h3 class="project-name">Service Marketplace App Provider</h3>
+            <p class="project-desc">Created a <strong>two-sided service marketplace app in Flutter</strong> connecting customers with temporary service providers (repairs, household help, and more). Providers can build skill profiles, bid on jobs, receive AI-matched opportunities, chat with clients, submit proof of work, and receive payment upon approval.</p>
+            <ul class="tags" aria-label="Technologies"><li class="tag">Flutter</li><li class="tag">AI Matching</li><li class="tag">Real-time Chat</li></ul>
+            <div class="project-footer" style="display:flex;gap:20px;flex-wrap:wrap">
+              <a class="link-visit" href="https://play.google.com/store/apps/details?id=com.xreate.gigprovider&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Play<span class="sr-only"> for Provider app (opens in a new tab)</span></a><a class="link-visit" href="https://apps.apple.com/us/app/gig-market-ph-pro/id6758289458" target="_blank" rel="noopener noreferrer">App Store<span class="sr-only"> for Provider app (opens in a new tab)</span></a>
             </div>
           </div>
         </article>
@@ -732,26 +749,31 @@
   // ===== EDIT YOUR DETAILS HERE. Anything left empty stays hidden. =====
   var ME = {
     photo: '',                 // image URL of you
-    location: 'San Mateo, Rizal',            // e.g. 'Pampanga, Philippines'
-    phone: '0956 629 4392',               // public on your site, so optional
+    location: 'San Mateo, Rizal',
+    phone: '0956 629 4392',
     github: 'jezreelagapito2728',
     education: [
-      { school: 'Technological Institute of the Philippines', course: 'BS Information Technology, Digital Arts and Design Track', years: '2021 — 2025' }
+      { school: 'Technological Institute of the Philippines', course: 'BS Information Technology with a track of Digital Arts and Design', years: '2021 — 2025' }
     ],
     skills: ['Professionalism', 'Communication', 'Problem-Solving', 'Organization & Time Management', 'Computer Literate', 'Leadership', 'Hardworking'],
-    email: 'jezreelagapito25@gmail.com',     // chat messages go here
-    messenger: '',             // your Facebook username, to show the Messenger button
+    email: 'jezreelagapito25@gmail.com',     // chat messages are emailed here (formsubmit.co)
+    messenger: '',             // your Facebook username, to show the Messenger link
     stack: {
       'Mobile': ['Flutter', 'Dart'],
       'Web': ['HTML', 'CSS', 'JavaScript', 'PHP', 'WordPress'],
       'Database': ['MySQL'],
       'Testing': ['Manual Testing']
     },
-    learning: [],              // ['Topic', 'Topic']
-    certificates: [],          // { name, issuer, url }
-    recommendations: [],       // { quote, name, role } - real ones, with permission
-    codeLinks: {}              // { 'TargetSub': 'https://github.com/...' }
+    learning: [],
+    certificates: [],
+    recommendations: [],
+    codeLinks: {}
   };
+
+  // Optional: also forward every chat message to Telegram (instant phone notification).
+  // Create a bot with @BotFather, then fill both. Leave empty to disable.
+  // Note: the token is visible in the page source, so use a bot that is only for this.
+  var TELEGRAM = { token: '', chatId: '' };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -784,26 +806,44 @@
     '.x-layout .section-head{margin-bottom:24px}.x-layout .section-head h2{font-size:24px}.x-main,.x-side{padding-bottom:56px}',
     '.x-side .x-grid,.x-side .award-list{grid-template-columns:1fr;display:grid;gap:14px}.x-side .x-card,.x-side .award-item{padding:18px}',
     '@media(max-width:900px){.x-layout{grid-template-columns:1fr;gap:0}.x-side{padding-top:0}}',
-    '.x-tech{display:inline-flex;align-items:center;gap:6px}.x-tech img{width:18px;height:18px}[data-theme="dark"] .x-tech img{background:#fff;border-radius:4px;padding:1px}',
+
+    /* Tech stack: logo on top of the name, no tag background */
+    '.x-card .tags.x-stack{gap:18px 22px;margin-top:14px}',
+    '.tag.x-tech{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:64px;background:none;padding:0;border-radius:0;color:var(--text);font-size:13px;font-weight:500;text-align:center}',
+    '.x-tech img{width:36px;height:36px;object-fit:contain;display:block}',
+    '[data-theme="dark"] .x-tech img{background:#fff;border-radius:8px;padding:4px}',
+
     '.x-input{display:block;width:100%;margin-top:10px;padding:9px 12px;font:inherit;font-size:16px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px}',
-    '.x-chat{max-height:calc(100vh - 100px);overflow-y:auto}.x-chat .btn{margin:10px 8px 0 0}',
     '.x-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}',
     '.x-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}',
     '.x-card h3{color:var(--heading);font-size:16px}',
     '.x-photo{width:112px;height:112px;border-radius:50%;object-fit:cover;margin-bottom:20px;display:block}',
-    '.x-dev{margin-top:32px;max-width:340px}.x-dev dt{font-size:11px;text-transform:uppercase;color:var(--muted)}.x-dev dd{font-weight:700;color:var(--heading);margin-bottom:8px}',
     '.x-activity{width:100%;overflow-x:auto;background:#fff;border-radius:var(--radius);padding:16px}.x-activity img{min-width:650px;width:100%;display:block}',
+
+    /* Chat widget */
     '.x-chat-btn{position:fixed;right:18px;bottom:18px;z-index:150}',
     '.x-chat{position:fixed;right:18px;bottom:18px;z-index:150;display:flex;flex-direction:column;width:min(400px,calc(100vw - 36px));height:min(540px,calc(100vh - 36px));height:min(540px,calc(100dvh - 36px));background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-hover);overflow:hidden}',
     '.c-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#000;color:#fff;line-height:1.3}.c-who{flex:1}.c-who strong,.c-who small{display:block}.c-who small{color:#aaa}',
+    '.c-avwrap{position:relative;flex-shrink:0}',
     '.c-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#1e4fd8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}',
+    '.c-dot{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #000}',
     '.c-close{background:none;border:0;color:#fff;font-size:26px;cursor:pointer}',
+    '.c-intro{flex:1;overflow-y:auto;padding:22px 20px;display:flex;flex-direction:column;gap:12px}',
+    '.c-intro h3{font-size:18px;color:var(--heading);line-height:1.3}.c-intro p{font-size:14px;color:var(--muted)}',
+    '.c-field{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500;color:var(--heading)}',
+    '.c-field input{padding:10px 12px;font:inherit;font-size:16px;font-weight:400;color:var(--text);background:var(--bg-alt);border:1px solid var(--border);border-radius:8px}',
+    '.c-field input:focus{outline:none;border-color:var(--primary)}',
+    '.c-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:380px){.c-row{grid-template-columns:1fr}}',
+    '.c-error{min-height:18px;font-size:13px;color:#dc2626}',
+    '.c-continue{width:100%;justify-content:center}',
+    '.c-chatview{flex:1;display:flex;flex-direction:column;min-height:0}',
     '.c-body{flex:1;overflow-y:auto;padding:18px;font-size:14px}.c-hello{text-align:center;color:var(--muted);margin-bottom:16px}',
     '.c-q{display:block;width:100%;text-align:left;margin-bottom:10px;padding:9px 14px;background:none;border:1px solid var(--border);border-radius:10px;color:var(--muted);font:inherit;cursor:pointer}',
+    '.c-q:hover{border-color:var(--primary);color:var(--primary)}',
     '.c-msg{width:fit-content;max-width:85%;margin-bottom:8px;padding:8px 12px;border-radius:12px;background:var(--bg-alt);overflow-wrap:anywhere}.c-me{margin-left:auto;background:#1e4fd8;color:#fff}',
     '.c-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--border)}.c-input{flex:1;min-width:0;padding:9px 14px;font:inherit;font-size:16px;color:var(--text);background:var(--bg-alt);border:0;border-radius:8px}',
     '.c-send{width:40px;border:0;border-radius:8px;background:#1e4fd8;cursor:pointer;display:flex;align-items:center;justify-content:center}.c-send:disabled{opacity:.5}.c-send svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}',
-    '.c-change{background:none;border:0;color:var(--primary);font:inherit;font-size:12px;text-align:center;padding:4px;cursor:pointer}'
+    '.c-change{background:none;border:0;color:var(--primary);font:inherit;font-size:12px;text-align:center;padding:4px;cursor:pointer;text-decoration:none}'
   ].join('\n');
   document.head.appendChild(style);
 
@@ -837,16 +877,23 @@
   if (ME.location) document.querySelector('.hero-role').textContent += ' · ' + ME.location;
   if (ME.phone) document.querySelector('.contact-actions').appendChild(link(ME.phone, 'tel:' + ME.phone.replace(/\s/g, ''), 'btn btn-outline'));
 
-  // Developer card
-  var card = el('div', 'x-card x-dev');
-  var dl = el('dl');
-  [['Role', 'Full Stack Developer'], ['Location', ME.location], ['Status', 'Open to full-time work']].forEach(function (r) {
-    if (r[1]) dl.append(el('dt', '', r[0]), el('dd', '', r[1]));
-  });
-  card.append(dl, link('GitHub profile', 'https://github.com/' + ME.github));
-  document.querySelector('.about-text').after(card);
-
-  var ICONS = { Flutter: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48ZyBmaWxsPSIjM0ZCNkQzIj48cGF0aCBkPSJNMTIuMyA2NC4yTDc2LjMgMGgzOS40TDMyLjEgODMuNnpNNzYuMyAxMjhoMzkuNEw4MS42IDkzLjlsMzQuMS0zNC44SDc2LjNMNDIuMiA5My41eiIvPjwvZz48cGF0aCBmaWxsPSIjMjdBQUNEIiBkPSJNODEuNiA5My45bC0yMC0yMC0xOS40IDE5LjYgMTkuNCAxOS42eiIvPjxwYXRoIGZpbGw9IiMxOTU5OUEiIGQ9Ik0xMTUuNyAxMjhMODEuNiA5My45bC0yMCAxOS4yTDc2LjMgMTI4eiIvPjxsaW5lYXJHcmFkaWVudCBpZD0iZmx1dHRlci1vcmlnaW5hbC1hIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjU5LjM2NSIgeTE9IjExNi4zNiIgeDI9Ijg2LjgyNSIgeTI9Ijk5LjM5OSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWI0ZTk0Ii8+PHN0b3Agb2Zmc2V0PSIuNjMiIHN0b3AtY29sb3I9IiMxYTU0OTciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxOTVhOWIiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjZmx1dHRlci1vcmlnaW5hbC1hKSIgZD0iTTYxLjYgMTEzLjFsMzAuOC04LjQtMTAuOC0xMC44eiIvPjwvc3ZnPg==', Dart: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDBjNGIzIiBkPSJNMzUuMiAzNC45bC04LjMtOC4zdjU5LjdsLjEgMi44YzAgMS4zLjIgMi44LjcgNC4zbDY1LjYgMjMuMSAxNi4zLTcuMi03NC40LTc0LjR6Ii8+PHBhdGggZD0iTTI3LjcgOTMuNHptODEuOSAxNS45bC0xNi4zIDcuMi02NS40LTIzLjFjMS4zIDQuOCA0IDEwLjEgNyAxMy4ybDIxLjMgMjEuMiA0Ny42LjEgNS44LTE4LjZ6IiBmaWxsPSIjMjJkM2M1Ii8+PHBhdGggZmlsbD0iIzAwNzVjOSIgZD0iTTEuNyA2NS4xQy0uNCA2Ny4zLjcgNzIgNCA3NS41bDE0LjcgMTQuOCA5LjIgMy4zYy0uMy0xLjUtLjctMy0uNy00LjNsLS4xLTIuOC0uMi01OS44bTgyLjcgODIuNmw3LjItMTYuNC0yMy02NS42Yy0xLjUtLjMtMy0uNi00LjMtLjdsLTIuOS0uMS01OS42LjEiLz48cGF0aCBkPSJNOTMuNiAyNy4zYy4yIDAgLjIgMCAwIDAgLjIgMCAuMiAwIDAgMHptMTYgODJsMTcuNy01LjhWNTQuOGwtMjAuNC0yMC41Yy0zLTMtOC4zLTUuOC0xMy4yLTdsMjMuMSA2NS42IiBmaWxsPSIjMDBhOGUxIi8+PHBhdGggZmlsbD0iIzAwYzRiMyIgZD0iTTkwLjUgMTguMkw3NS43IDMuNWMtMy40LTMuNC04LTQuNC0xMC40LTIuM0wyNi45IDI2LjZoNTkuNWwyLjkuMWMxLjMgMCAyLjguMiA0LjMuN2wtMy4xLTkuMnoiLz48L3N2Zz4=', HTML: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjRTQ0RDI2IiBkPSJNMTkuMDM3IDExMy44NzZMOS4wMzIgMS42NjFoMTA5LjkzNmwtMTAuMDE2IDExMi4xOTgtNDUuMDE5IDEyLjQ4eiIvPjxwYXRoIGZpbGw9IiNGMTY1MjkiIGQ9Ik02NCAxMTYuOGwzNi4zNzgtMTAuMDg2IDguNTU5LTk1Ljg3OEg2NHoiLz48cGF0aCBmaWxsPSIjRUJFQkVCIiBkPSJNNjQgNTIuNDU1SDQ1Ljc4OEw0NC41MyAzOC4zNjFINjRWMjQuNTk5SDI5LjQ4OWwuMzMgMy42OTIgMy4zODIgMzcuOTI3SDY0em0wIDM1Ljc0M2wtLjA2MS4wMTctMTUuMzI3LTQuMTQtLjk3OS0xMC45NzVIMzMuODE2bDEuOTI4IDIxLjYwOSAyOC4xOTMgNy44MjYuMDYzLS4wMTd6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTYzLjk1MiA1Mi40NTV2MTMuNzYzaDE2Ljk0N2wtMS41OTcgMTcuODQ5LTE1LjM1IDQuMTQzdjE0LjMxOWwyOC4yMTUtNy44Mi4yMDctMi4zMjUgMy4yMzQtMzYuMjMzLjMzNS0zLjY5NmgtMy43MDh6bTAtMjcuODU2djEzLjc2MmgzMy4yNDRsLjI3Ni0zLjA5Mi42MjgtNi45NzguMzI5LTMuNjkyeiIvPjwvc3ZnPg==', CSS: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMTU3MkI2IiBkPSJNMTguODE0IDExNC4xMjNMOC43NiAxLjM1MmgxMTAuNDhsLTEwLjA2NCAxMTIuNzU0LTQ1LjI0MyAxMi41NDMtNDUuMTE5LTEyLjUyNnoiLz48cGF0aCBmaWxsPSIjMzNBOURDIiBkPSJNNjQuMDAxIDExNy4wNjJsMzYuNTU5LTEwLjEzNiA4LjYwMS05Ni4zNTRoLTQ1LjE2djEwNi40OXoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNjQuMDAxIDUxLjQyOWgxOC4zMDJsMS4yNjQtMTQuMTYzSDY0LjAwMVYyMy40MzVoMzQuNjgybC0uMzMyIDMuNzExLTMuNCAzOC4xMTRoLTMwLjk1VjUxLjQyOXoiLz48cGF0aCBmaWxsPSIjRUJFQkVCIiBkPSJNNjQuMDgzIDg3LjM0OWwtLjA2MS4wMTgtMTUuNDAzLTQuMTU5LS45ODUtMTEuMDMxSDMzLjc1MmwxLjkzNyAyMS43MTcgMjguMzMxIDcuODYzLjA2My0uMDE4di0xNC4zOXoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNODEuMTI3IDY0LjY3NWwtMS42NjYgMTguNTIyLTE1LjQyNiA0LjE2NHYxNC4zOWwyOC4zNTQtNy44NTguMjA4LTIuMzM3IDIuNDA2LTI2Ljg4MUg4MS4xMjd6Ii8+PHBhdGggZmlsbD0iI0VCRUJFQiIgZD0iTTY0LjA0OCAyMy40MzV2MTMuODMxSDMwLjY0bC0uMjc3LTMuMTA4LS42My03LjAxMi0uMzMxLTMuNzExaDM0LjY0NnptLS4wNDcgMjcuOTk2djEzLjgzMUg0OC43OTJsLS4yNzctMy4xMDgtLjYzMS03LjAxMi0uMzMtMy43MTFoMTYuNDQ3eiIvPjwvc3ZnPg==', JavaScript: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjRjBEQjRGIiBkPSJNMS40MDggMS40MDhoMTI1LjE4NHYxMjUuMTg1SDEuNDA4eiIvPjxwYXRoIGZpbGw9IiMzMjMzMzAiIGQ9Ik0xMTYuMzQ3IDk2LjczNmMtLjkxNy01LjcxMS00LjY0MS0xMC41MDgtMTUuNjcyLTE0Ljk4MS0zLjgzMi0xLjc2MS04LjEwNC0zLjAyMi05LjM3Ny01LjkyNi0uNDUyLTEuNjktLjUxMi0yLjY0Mi0uMjI2LTMuNjY1LjgyMS0zLjMyIDQuNzg0LTQuMzU1IDcuOTI1LTMuNDAzIDIuMDIzLjY3OCAzLjkzOCAyLjIzNyA1LjA5MyA0LjcyNCA1LjQwMi0zLjQ5OCA1LjM5MS0zLjQ3NSA5LjE2My01Ljg3OS0xLjM4MS0yLjE0MS0yLjExOC0zLjEyOS0zLjAyMi00LjA0NS0zLjI0OS0zLjYyOS03LjY3Ni01LjQ5OC0xNC43NTYtNS4zNTVsLTMuNjg4LjQ3N2MtMy41MzQuODkzLTYuOTAyIDIuNzQ4LTguODc3IDUuMjM1LTUuOTI2IDYuNzI0LTQuMjM2IDE4LjQ5MiAyLjk3NSAyMy4zMzUgNy4xMDQgNS4zMzIgMTcuNTQgNi41NDUgMTguODczIDExLjUzMSAxLjI5NyA2LjEwNC00LjQ4NiA4LjA4LTEwLjIzNCA3LjM3OC00LjIzNi0uODgxLTYuNTkyLTMuMDM0LTkuMTM5LTYuOTQ5LTQuNjg4IDIuNzEzLTQuNjg4IDIuNzEzLTkuNTA4IDUuNDg1IDEuMTQzIDIuNDk5IDIuMzQ0IDMuNjMgNC4yNiA1Ljc5NSA5LjA2OCA5LjE5OCAzMS43NiA4Ljc0NiAzNS44My01LjE3Ni4xNjUtLjQ3OCAxLjI2MS0zLjY2Ni4zOC04LjU4MXpNNjkuNDYyIDU4Ljk0M0g1Ny43NTNsLS4wNDggMzAuMjcyYzAgNi40MzguMzMzIDEyLjM0LS43MTQgMTQuMTQ5LTEuNzEzIDMuNTU4LTYuMTUyIDMuMTE3LTguMTc1IDIuNDI3LTIuMDU5LTEuMDEyLTMuMTA2LTIuNDUxLTQuMzE5LTQuNDg1LS4zMzMtLjU4NC0uNTgzLTEuMDM2LS42NjctMS4wNzFsLTkuNTIgNS44M2MxLjU4MyAzLjI0OSAzLjkxNSA2LjA2OSA2LjkwMiA3LjkwMSA0LjQ2MiAyLjY3OCAxMC40NTkgMy40OTkgMTYuNzMxIDIuMDU5IDQuMDgyLTEuMTg5IDcuNjA0LTMuNjUyIDkuNDQ4LTcuNDAxIDIuNjY2LTQuOTE1IDIuMDk0LTEwLjg2NCAyLjA3LTE3LjQ0NC4wNi0xMC43MzUuMDAxLTIxLjQ2OC4wMDEtMzIuMjM3eiIvPjwvc3ZnPg==', PHP: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNMCA2NGMwIDE4LjU5MyAyOC42NTQgMzMuNjY3IDY0IDMzLjY2NyAzNS4zNDYgMCA2NC0xNS4wNzQgNjQtMzMuNjY3IDAtMTguNTkzLTI4LjY1NS0zMy42NjctNjQtMzMuNjY3QzI4LjY1NCAzMC4zMzMgMCA0NS40MDcgMCA2NFoiLz48cGF0aCBmaWxsPSIjNzc3YmIzIiBkPSJNNjQgOTUuMTY3YzMzLjk2NSAwIDYxLjUtMTMuOTU1IDYxLjUtMzEuMTY3IDAtMTcuMjE0LTI3LjUzNS0zMS4xNjctNjEuNS0zMS4xNjdTMi41IDQ2Ljc4NiAyLjUgNjRjMCAxNy4yMTIgMjcuNTM1IDMxLjE2NyA2MS41IDMxLjE2N1oiLz48cGF0aCBkPSJNMzQuNzcyIDY3Ljg2NGMyLjc5MyAwIDQuODc3LS41MTUgNi4xOTYtMS41MyAxLjMwNi0xLjAwNiAyLjIwNy0yLjc0NyAyLjY4LTUuMTc1LjQ0LTIuMjcuMjcyLTMuODU0LS41LTQuNzEtLjc4OC0uODc0LTIuNDkzLTEuMzE3LTUuMDY3LTEuMzE3aC00LjQ2NGwtMi40NzMgMTIuNzMyek0yMC4xNzMgODMuNTQ3YS42OTQuNjk0IDAgMCAxLS42OC0uODI4bDYuNTU3LTMzLjczOGEuNjk1LjY5NSAwIDAgMSAuNjgtLjU2MWgxNC4xMzRjNC40NDIgMCA3Ljc0OCAxLjIwNiA5LjgyNyAzLjU4NSAyLjA4OCAyLjM5IDIuNzM0IDUuNzM0IDEuOTE3IDkuOTM1LS4zMzMgMS43MTEtLjkwNSAzLjMtMS43IDQuNzI0YTE1LjgxOCAxNS44MTggMCAwIDEtMy4xMjggMy45MmMtMS41MzEgMS40MzItMy4yNjQgMi40NzItNS4xNDcgMy4wODMtMS44NTIuNjA0LTQuMjMyLjkxLTcuMDcuOTFoLTUuNzI0bC0xLjYzNCA4LjQwOGEuNjk1LjY5NSAwIDAgMS0uNjgyLjU2MnoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMzQuMTkgNTUuODI2aDMuODkxYzMuMTA3IDAgNC4xODYuNjgyIDQuNTUzIDEuMDg5LjYwNy42NzQuNzIzIDIuMDk3LjMzMSA0LjExMi0uNDM5IDIuMjU3LTEuMjUzIDMuODU4LTIuNDIgNC43NTYtMS4xOTQuOTItMy4xMzggMS4zODYtNS43NzMgMS4zODZoLTIuNzg2bDIuMjA1LTExLjM0MnptNi42NzQtOC4xSDI2LjczMWExLjM5IDEuMzkgMCAwIDAtMS4zNjQgMS4xMjNMMTguODEgODIuNTg4YTEuMzkgMS4zOSAwIDAgMCAxLjM2MyAxLjY1M2g3LjM1YTEuMzkgMS4zOSAwIDAgMCAxLjM2My0xLjEyNGwxLjUyNS03Ljg0Nmg1LjE1MWMyLjkxMiAwIDUuMzY0LS4zMTggNy4yODctLjk0NCAxLjk3Ny0uNjQyIDMuNzk2LTEuNzMxIDUuNDA2LTMuMjM3YTE2LjUyMiAxNi41MjIgMCAwIDAgMy4yNTktNC4wODdjLjgzMS0xLjQ4NyAxLjQyOS0zLjE0NyAxLjc3NS00LjkzMS44Ni00LjQyMy4xNjEtNy45NjQtMi4wNzYtMTAuNTI0LTIuMjE2LTIuNTM3LTUuNjk4LTMuODIzLTEwLjM0OS0zLjgyM3pNMzAuMzAxIDY4LjU1N2g0LjQ3MWMyLjk2MyAwIDUuMTctLjU1NyA2LjYyLTEuNjc1IDEuNDUxLTEuMTE2IDIuNDI4LTIuOTggMi45MzgtNS41OTEuNDg1LTIuNTA4LjI2NC00LjI3Ny0uNjY1LTUuMzA4LS45MzEtMS4wMy0yLjc5MS0xLjU0Ni01LjU4NC0xLjU0NmgtNS4wMzZsLTIuNzQzIDE0LjEybTEwLjU2My0xOS40NDVjNC4yNTIgMCA3LjM1MyAxLjExNyA5LjMwMyAzLjM0OCAxLjk1IDIuMjMyIDIuNTM2IDUuMzQ3IDEuNzYgOS4zNDYtLjMyMiAxLjY0OC0uODYzIDMuMTU0LTEuNjI1IDQuNTE4LS43NjQgMS4zNjYtMS43NiAyLjYxNC0yLjk5MSAzLjc0Ny0xLjQ2OCAxLjM3My0zLjA5NyAyLjM1Mi00Ljg5MiAyLjkzNS0xLjc5NC41ODQtNC4wOC44NzUtNi44NTcuODc1aC02LjI5NmwtMS43NDMgOC45N2gtNy4zNWw2LjU1OC0zMy43MzloMTQuMTMzIi8+PHBhdGggZD0iTTY5LjQ1OSA3NC41NzdhLjY5NC42OTQgMCAwIDEtLjY4Mi0uODI3bDIuOS0xNC45MjhjLjI3Ny0xLjQyLjIwOS0yLjQzOC0uMTktMi44Ny0uMjQ1LS4yNjMtLjk3OS0uNzA0LTMuMTUtLjcwNGgtNS4yNTZsLTMuNjQ2IDE4Ljc2OGEuNjk1LjY5NSAwIDAgMS0uNjgzLjU2aC03LjI5YS42OTUuNjk1IDAgMCAxLS42ODMtLjgyNmw2LjU1OC0zMy43MzlhLjY5NS42OTUgMCAwIDEgLjY4Mi0uNTYxaDcuMjlhLjY5NS42OTUgMCAwIDEgLjY4My44MjZMNjQuNDEgNDguNDJoNS42NTNjNC4zMDcgMCA3LjIyNy43NTggOC45MjggMi4zMjEgMS43MzMgMS41OTMgMi4yNzUgNC4xNCAxLjYwOCA3LjU3M2wtMy4wNTEgMTUuNzAyYS42OTUuNjk1IDAgMCAxLS42ODIuNTZoLTcuNDA3eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik02NS4zMSAzOC43NTVoLTcuMjkxYTEuMzkgMS4zOSAwIDAgMC0xLjM2NCAxLjEyNGwtNi41NTcgMzMuNzM4YTEuMzkgMS4zOSAwIDAgMCAxLjM2MyAxLjY1NGg3LjI5MWExLjM5IDEuMzkgMCAwIDAgMS4zNjQtMS4xMjRsMy41MzctMTguMjA1aDQuNjgyYzIuMTY4IDAgMi42MjQuNDYzIDIuNjQxLjQ4NC4xMzIuMTQuMzA1Ljc5NS4wMTkgMi4yNjRsLTIuOSAxNC45MjdhMS4zOSAxLjM5IDAgMCAwIDEuMzY0IDEuNjU0aDcuNDA4YTEuMzkgMS4zOSAwIDAgMCAxLjM2My0xLjEyNGwzLjA1MS0xNS43Yy43MTUtMy42ODYuMTAzLTYuNDUtMS44Mi04LjIxNy0xLjgzNi0xLjY4Ni00LjkxLTIuNTA1LTkuMzk4LTIuNTA1aC00LjgxbDEuNDIxLTcuMzE1YTEuMzkgMS4zOSAwIDAgMC0xLjM2NC0xLjY1NXptMCAxLjM5LTEuNzQzIDguOTY4aDYuNDk2YzQuMDg3IDAgNi45MDcuNzE0IDguNDU3IDIuMTQgMS41NTMgMS40MjYgMi4wMTcgMy43MzUgMS4zOTggNi45M2wtMy4wNTIgMTUuNjk5aC03LjQwN2wyLjkwMS0xNC45MjhjLjMzLTEuNjk4LjIwOC0yLjg1Ni0uMzY1LTMuNDc0LS41NzMtLjYxNy0xLjc5My0uOTI2LTMuNjU4LS45MjZoLTUuODI5bC0zLjc1NiAxOS4zMjdINTEuNDZsNi41NTgtMzMuNzM5aDcuMjkyeiIvPjxwYXRoIGQ9Ik05Mi4xMzYgNjcuODY0YzIuNzkzIDAgNC44NzgtLjUxNSA2LjE5OC0xLjUzIDEuMzA0LTEuMDA2IDIuMjA2LTIuNzQ3IDIuNjc5LTUuMTc1LjQ0LTIuMjcuMjczLTMuODU0LS41LTQuNzEtLjc4OC0uODc0LTIuNDkzLTEuMzE3LTUuMDY3LTEuMzE3aC00LjQ2M2wtMi40NzUgMTIuNzMyek03Ny41NCA4My41NDdhLjY5NC42OTQgMCAwIDEtLjY4Mi0uODI4bDYuNTU3LTMzLjczOGEuNjk1LjY5NSAwIDAgMSAuNjgyLS41NjFIOTguMjNjNC40NDIgMCA3Ljc0OCAxLjIwNiA5LjgyNiAzLjU4NSAyLjA4OSAyLjM5IDIuNzM0IDUuNzM0IDEuOTE3IDkuOTM1YTE1Ljg3OCAxNS44NzggMCAwIDEtMS42OTkgNC43MjQgMTUuODM4IDE1LjgzOCAwIDAgMS0zLjEyOCAzLjkyYy0xLjUzIDEuNDMyLTMuMjY1IDIuNDcyLTUuMTQ3IDMuMDgzLTEuODUyLjYwNC00LjIzMi45MS03LjA3MS45MWgtNS43MjNsLTEuNjMzIDguNDA4YS42OTUuNjk1IDAgMCAxLS42ODMuNTYyeiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik05MS41NTUgNTUuODI2aDMuODkxYzMuMTA3IDAgNC4xODYuNjgyIDQuNTUyIDEuMDg5LjYxLjY3NC43MjQgMi4wOTcuMzMzIDQuMTEyLS40NCAyLjI1Ny0xLjI1NCAzLjg1OC0yLjQyMSA0Ljc1Ni0xLjE5NS45Mi0zLjEzOSAxLjM4Ni01Ljc3MyAxLjM4NmgtMi43ODZsMi4yMDQtMTEuMzQyem02LjY3NC04LjFIODQuMDk2YTEuMzkgMS4zOSAwIDAgMC0xLjM2MyAxLjEyM2wtNi41NTggMzMuNzM5YTEuMzkgMS4zOSAwIDAgMCAxLjM2NCAxLjY1M2g3LjM1YTEuMzkgMS4zOSAwIDAgMCAxLjM2My0xLjEyNGwxLjUyNS03Ljg0Nmg1LjE1YzIuOTExIDAgNS4zNjQtLjMxOCA3LjI4Ni0uOTQ0IDEuOTc4LS42NDIgMy43OTctMS43MzEgNS40MDgtMy4yMzhhMTYuNTIgMTYuNTIgMCAwIDAgMy4yNTgtNC4wODZjLjgzMi0xLjQ4NyAxLjQyOC0zLjE0NyAxLjc3NS00LjkzMS44Ni00LjQyMy4xNjItNy45NjQtMi4wNzYtMTAuNTI0LTIuMjE2LTIuNTM3LTUuNjk3LTMuODIzLTEwLjM1LTMuODIzek04Ny42NjYgNjguNTU3aDQuNDdjMi45NjQgMCA1LjE3LS41NTcgNi42MjItMS42NzUgMS40NS0xLjExNiAyLjQyOC0yLjk4IDIuOTM2LTUuNTkxLjQ4Ny0yLjUwOC4yNjYtNC4yNzctLjY2NS01LjMwOC0uOTMtMS4wMy0yLjc5MS0xLjU0Ni01LjU4My0xLjU0NmgtNS4wMzVabTEwLjU2My0xOS40NDVjNC4yNTEgMCA3LjM1NCAxLjExNyA5LjMwMyAzLjM0OCAxLjk1IDIuMjMyIDIuNTM3IDUuMzQ3IDEuNzU5IDkuMzQ2LS4zMiAxLjY0OC0uODYyIDMuMTU0LTEuNjI0IDQuNTE4LS43NjMgMS4zNjYtMS43NiAyLjYxNC0yLjk5MiAzLjc0Ny0xLjQ2NyAxLjM3My0zLjA5NyAyLjM1Mi00Ljg5MiAyLjkzNS0xLjc5My41ODQtNC4wNzguODc1LTYuODU2Ljg3NWgtNi4yOTVsLTEuNzQ1IDguOTdoLTcuMzVsNi41NTgtMzMuNzM5aDE0LjEzMyIvPjxkZWZzPjxyYWRpYWxHcmFkaWVudCBpZD0iYSIgY3g9IjAiIGN5PSIwIiByPSIxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDg0LjA0MTM2IDAgMCA4NC4wNDEzNiAzOC40MjYgNDIuMTY5KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNBRUIyRDUiLz48c3RvcCBvZmZzZXQ9Ii4zIiBzdG9wLWNvbG9yPSIjQUVCMkQ1Ii8+PHN0b3Agb2Zmc2V0PSIuNzUiIHN0b3AtY29sb3I9IiM0ODRDODkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0ODRDODkiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48L3N2Zz4KCg==', WordPress: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZmlsbD0iIzQ5NDk0OSIgZD0iTTY0LjA5NCAxMjYuMjI0YzM0LjI3NS0uMDUyIDYyLjAyMS0yNy45MzMgNjIuMDIxLTYyLjMyNSAwLTMzLjgzMy0yNy42MTgtNjEuNjk3LTYwLjYxMy02Mi4yODZDMzAuODUuOTk1IDEuODk0IDI5LjExMyAxLjg4NSA2My4yMWMtLjAxIDM1LjA3OSAyNy42MTIgNjMuMDY0IDYyLjIwOSA2My4wMTR6TTYzLjk5MyA0LjYzYzMyLjkwNy0uMDExIDU5LjEyNiAyNi43MjUgNTkuMTE2IDYwLjI4LS4wMTEgMzEuNjc5LTI2LjkyNSA1OC4xOC01OS4wOTIgNTguMTg3LTMyLjc3MS4wMDctNTkuMTI1LTI2LjU2My01OS4xMjQtNTkuNjA4LjAwMi0zMi4xOTMgMjYuNzY2LTU4Ljg0OCA1OS4xLTU4Ljg1OXpNMzkuMTU3IDM1Ljg5NmMuNTM4IDEuNzkzLS45NjggMi40MTctMi41NjkgMi41NDItMS42ODUuMTMtMy4zNjkuMjU3LTUuMzI1LjQwNiA2LjQ1NiAxOS4yMzQgMTIuODE1IDM4LjE4MyAxOS4zMjUgNTcuNTczLjQ2NC0uNzU5LjY1NS0uOTczLjczOS0xLjIyMyAzLjU3NC0xMC42ODIgNy4xNjgtMjEuMzU3IDEwLjY1MS0zMi4wNjkuMzE4LS45NzcuMTYtMi4yNzEtLjE4OC0zLjI3NS0xLjg0My01LjMyLTQuMDUxLTEwLjUyNC01LjY2Ny0xNS45MDgtMS4xMDUtMy42ODYtMi41NzEtNi4wNzEtNi45MjgtNS42NDQtLjc0Mi4wNzMtMS42NDgtMS41MjQtMi40NzktMi4zNDkgMS4wMDUtLjYgMi4wMDMtMS43MDQgMy4wMTctMS43MTlhODQ5LjU5MyA4NDkuNTkzIDAgMDEyNi42MTguMDA4YzEuMDE4LjAxNyAyLjAxNiAxLjE1IDMuMDIxIDEuNzY1LS44OC44MDQtMS42MzkgMi4wMS0yLjY2OCAyLjMyMS0xLjY1MS40OTgtMy40ODIuNDA0LTUuNDU4LjU4bDE5LjM0OSA1Ny41NmMyLjkzMS05LjczNiA1LjY1OC0xOC42NzYgOC4zMS0yNy42MzkgMi4zNjYtOC4wMDEuOTU2LTE1LjQ3My0zLjMyMi0yMi41Mi0xLjI4Ni0yLjExOS0yLjg2Ni00LjE3NS0zLjU5NS02LjQ4Ni0uODI4LTIuNjI5LTEuNTE2LTUuNjIyLTEuMDc3LTguMjU5Ljc0NS00LjQ2OSA0LjE3NC02LjY4OCA4LjgxNC03LjExM0M3NC4zMzMuODgxIDM0LjQzMSA5LjMxNyAxOS43MjggMzQuOTIyYzUuNjYtLjI2MSAxMS4wNjQtLjYwNCAxNi40NzItLjY3OCAxLjAyMi0uMDEzIDIuNzE3Ljg1MSAyLjk1NyAxLjY1MnptMTAuMTE3IDc3Ljk3MWMtLjExOC4zNDUtLjEyNS43MjktLjIxOCAxLjMwMiAxMC45NDMgMy4wMzQgMjEuNjc1IDIuODE1IDMyLjY1OS0uODg2bC0xNi43OC00NS45NmMtNS4zNyAxNS42MTEtMTAuNTIgMzAuNTc1LTE1LjY2MSA0NS41NDR6bS04LjQ1Ni0yLjA3OGwtMjUuMjgxLTY5LjM1Yy0xMS40MDUgMjIuMjc4LTIuNzI5IDU2LjI2OCAyNS4yODEgNjkuMzV6bTc2LjQyOC00NC41NjJjLjgwMi0xMC41MzQtMi44MzItMjUuMTE5LTUuOTctMjcuMTI1LS4zNSAzLjg3NS0uMTA2IDguMTg2LTEuMjE4IDEyLjExNC0yLjYxNyA5LjI1NS01LjgxNyAxOC4zNDktOC44OTkgMjcuNDY4LTMuMzUgOS45MTItNi44MzIgMTkuNzc5LTEwLjI1NyAyOS42NjYgMTYuMDkyLTkuNTM5IDI0LjkzNS0yMy42MTggMjYuMzQ0LTQyLjEyM3oiLz48L3N2Zz4=', MySQL: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjMDA2MThBIiBkPSJNMTE3LjY4OCA5OC4yNDJjLTYuOTczLS4xOTEtMTIuMjk3LjQ2MS0xNi44NTIgMi4zNzktMS4yOTMuNTQ3LTMuMzU1LjU1OS0zLjU2NiAyLjE4LjcxMS43NDYuODIgMS44NTkgMS4zODcgMi43NzcgMS4wODYgMS43NTQgMi45MjIgNC4xMTMgNC41NTkgNS4zNTIgMS43ODkgMS4zNDggMy42MzMgMi43OTMgNS41NTEgMy45NjEgMy40MTQgMi4wODIgNy4yMjMgMy4yNyAxMC41MDQgNS4zNTIgMS45MzggMS4yMyAzLjg1OSAyLjc3NyA1Ljc1IDQuMTY0LjkzNC42ODQgMS41NjMgMS43NSAyLjc3MyAyLjE4di0uMTk1Yy0uNjM3LS44MTItLjgwMS0xLjkzLTEuMzg3LTIuNzc3bC0yLjU3OC0yLjU3OGMtMi41Mi0zLjM0NC01LjcxOS02LjI4MS05LjExNy04LjcxOS0yLjcxMS0xLjk0OS04Ljc4MS00LjU3OC05LjkxLTcuNzNsLS4xOTktLjE5OWMxLjkyMi0uMjE5IDQuMTcyLS45MTQgNS45NDktMS4zOTEgMi45OC0uNzk3IDUuNjQ1LS41OSA4LjcxOS0xLjM4N2w0LjE2NC0xLjE4N3YtLjc5M2MtMS41NTUtMS41OTQtMi42NjQtMy43MDctNC4zNTktNS4xNTItNC40NDEtMy43ODEtOS4yODUtNy41NTUtMTQuMjczLTEwLjcwMy0yLjc2Ni0xLjc0Ni02LjE4NC0yLjg4My05LjExNy00LjM2My0uOTg4LS40OTYtMi43MTktLjc1OC0zLjM3MS0xLjU4Ni0xLjUzOS0xLjk2MS0yLjM3OS00LjQ0OS0zLjU2Ni02LjczOC0yLjQ4OC00Ljc5My00LjkzLTEwLjAyMy03LjEzNy0xNS4wNjYtMS41MDQtMy40MzctMi40ODQtNi44MjgtNC4zNTktOS45MS05LTE0Ljc5Ny0xOC42ODctMjMuNzMtMzMuNjk1LTMyLjUwOC0zLjE5NS0xLjg2Ny03LjAzOS0yLjYwNS0xMS4xMDItMy41N2wtNi41NDMtLjM5NWMtMS4zMzItLjU1NS0yLjcxNS0yLjE4NC0zLjk2NS0yLjk3N0MxNi45NzcgMy41MiA0LjIyMy0zLjMxMi41MzkgNS42NzItMS43ODUgMTEuMzQgNC4wMTYgMTYuODcxIDYuMDkgMTkuNzQ2YzEuNDU3IDIuMDEyIDMuMzIgNC4yNzMgNC4zNTkgNi41MzkuNjg4IDEuNDkyLjgwNSAyLjk4NCAxLjM5MSA0LjU1OSAxLjQzOCAzLjg4MyAyLjY5NSA4LjEwOSA0LjU1OSAxMS42OTUuOTQxIDEuODE2IDEuOTggMy43MjcgMy4xNzIgNS4zNTIuNzI3Ljk5NiAxLjk4IDEuNDM4IDIuMTggMi45NzMtMS4yMjcgMS43MTUtMS4yOTcgNC4zNzUtMS45ODQgNi41NDMtMy4wOTggOS43Ny0xLjkyNiAyMS45MSAyLjU3OCAyOS4xMzcgMS4zODMgMi4yMjMgNC42NDEgNi45OCA5LjExNyA1LjE1NiAzLjkxOC0xLjU5OCAzLjA0My02LjUzOSA0LjE2NC0xMC45MDIuMjU0LS45ODguMDk4LTEuNzE1LjU5NC0yLjM3OXYuMTk5bDMuNTcgNy4xMzNjMi42NDEgNC4yNTQgNy4zMjQgOC42OTkgMTEuMjk3IDExLjY5OSAyLjA1OSAxLjU1NSAzLjY4IDQuMjQyIDYuMzQ0IDUuMTUydi0uMTk5aC0uMTk5Yy0uNTE2LS44MDUtMS4zMjQtMS4xMzctMS45OC0xLjc4MS0xLjU1MS0xLjUyMy0zLjI3Ny0zLjQxNC00LjU1OS01LjE1Ni0zLjYxMy00LjkwMi02LjgwNS0xMC4yNy05LjcxMS0xNS44NTUtMS4zOTEtMi42NjgtMi41OTgtNS42MDktMy43Ny04LjMyNC0uNDUzLTEuMDQ3LS40NDUtMi42MzMtMS4zODctMy4xNzItMS4yODEgMS45ODgtMy4xNzIgMy41OTgtNC4xNjQgNS45NDUtMS41ODIgMy43NTQtMS43ODkgOC4zMzYtMi4zNzUgMTMuMDgyLS4zNDguMTI1LS4xOTUuMDM5LS4zOTguMTk5LTIuNzYyLS42NjgtMy43My0zLjUwOC00Ljc1OC01Ljk0OS0yLjU5NC02LjE2NC0zLjA3OC0xNi4wOS0uNzkzLTIzLjE5MS41OS0xLjgzNiAzLjI2Mi03LjYxNyAyLjE4LTkuMzE2LS41MTYtMS42OTEtMi4yMTktMi42NzItMy4xNzItMy45NjUtMS4xOC0xLjU5OC0yLjM1NS0zLjcwMy0zLjE3Mi01LjU1MS0yLjEyNS00LjgwNS0zLjExMy0xMC4yMDMtNS4zNTItMTUuMDYyLTEuMDctMi4zMjQtMi44NzUtNC42NzYtNC4zNTktNi43MzgtMS42NDUtMi4yODktMy40ODQtMy45NzctNC43NTgtNi43NDItLjQ1My0uOTg0LTEuMDY2LTIuNTU5LS4zOTgtMy41NjYuMjE1LS42ODQuNTE2LS45NjkgMS4xOTEtMS4xOTEgMS4xNDgtLjg4NyA0LjM1Mi4yOTcgNS41NDcuNzkzIDMuMTggMS4zMiA1LjgzMiAyLjU3OCA4LjUyNyA0LjM2MyAxLjI4OS44NTUgMi41OTggMi41MTIgNC4xNiAyLjk3M2gxLjc4NWMyLjc4OS42NDEgNS45MTQuMTk1IDguNTIzLjk4OCA0LjYwOSAxLjQwMiA4LjczOCAzLjU4MiAxMi40ODggNS45NDkgMTEuNDIyIDcuMjE1IDIwLjc2NiAxNy40OCAyNy4xNTYgMjkuNzM0IDEuMDI3IDEuOTczIDEuNDczIDMuODUyIDIuMzc5IDUuOTQ1IDEuODI0IDQuMjE5IDQuMTI1IDguNTU5IDUuOTQxIDEyLjY4OCAxLjgxNiA0LjExMyAzLjU4MiA4LjI3IDYuMTQ4IDExLjY5NSAxLjM0OCAxLjgwMSA2LjU1MSAyLjc2NiA4LjkxOCAzLjc2NiAxLjY2LjY5OSA0LjM3OSAxLjQzIDUuOTQ5IDIuMzc5IDMgMS44MDkgNS45MDYgMy45NjUgOC43MjMgNS45NDUgMS40MDIuOTkyIDUuNzMgMy4xNjggNS45NDUgNC45NTd6bS04OC42MDUtNzUuNTJjLTEuNDUzLS4wMjctMi40OC4xNTYtMy41NjYuMzk1di4xOTloLjE5NWMuNjk1IDEuNDIyIDEuOTE4IDIuMzQgMi43NzcgMy41NjZsMS45OCA0LjE2NC4xOTktLjE5NWMxLjIyNy0uODY3IDEuNzg5LTIuMjUgMS43ODEtNC4zNjMtLjQ5Mi0uNTItLjU2Mi0xLjE2NC0uOTkyLTEuNzg1LS41NjItLjgyNC0xLjY2LTEuMjg5LTIuMzc1LTEuOTh6bTAgMCIvPjwvc3ZnPgo=' };
+  // Tech logos: built-in SVGs (no internet needed, always visible above the text)
+  function svg(body) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">' + body + '</svg>'; }
+  function txt(x, y, size, fill, t, extra) {
+    return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-weight="700" fill="' + fill + '" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" ' + (extra || '') + '>' + t + '</text>';
+  }
+  var ICONS = {
+    'Flutter': svg('<path fill="#54c5f8" d="M28 3h11L16 26l-5.500-5.500z"/><path fill="#54c5f8" d="M28 23h11L28.500 33.500 23 28z"/><path fill="#01579b" d="M23 28l5.500 5.500L23 39l-5.500-5.500z"/><path fill="#29b6f6" d="M23 39l5.500-5.500H39L28 44.500z"/>'),
+    'Dart': svg('<path fill="#0175c2" d="M5 24 24 5h15L12 32z"/><path fill="#02569b" d="M12 32 39 5v22L22 43z"/><path fill="#13b9fd" d="M22 43 12 32h27z"/>'),
+    'HTML': svg('<path fill="#e44d26" d="M7 4h34l-3 34-14 6-14-6z"/><path fill="#f16529" d="M24 40.500 35.500 37.300 38 7H24z"/>' + txt(24, 31, 22, '#fff', '5')),
+    'CSS': svg('<path fill="#1572b6" d="M7 4h34l-3 34-14 6-14-6z"/><path fill="#33a9dc" d="M24 40.500 35.500 37.300 38 7H24z"/>' + txt(24, 31, 22, '#fff', '3')),
+    'JavaScript': svg('<rect x="3" y="3" width="42" height="42" rx="3" fill="#f7df1e"/>' + txt(40, 41, 20, '#222', 'JS', 'text-anchor="end"')),
+    'PHP': svg('<ellipse cx="24" cy="24" rx="22" ry="13" fill="#777bb3"/>' + txt(24, 29, 15, '#fff', 'php', 'font-style="italic"')),
+    'WordPress': svg('<circle cx="24" cy="24" r="21" fill="#21759b"/>' + txt(24, 33, 26, '#fff', 'W', 'font-family="Georgia,serif"')),
+    'MySQL': svg('<path fill="#00758f" d="M8 10v28c0 3 7 5.500 16 5.500s16-2.500 16-5.500V10z"/><ellipse cx="24" cy="10" rx="16" ry="5.500" fill="#00a0c6"/><path fill="none" stroke="#f29111" stroke-width="2.500" d="M8 24c0 3 7 5.500 16 5.500s16-2.500 16-5.500"/>'),
+    'Manual Testing': svg('<circle cx="24" cy="24" r="20" fill="#16a34a"/><path d="M14 25l7 7 13-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+  };
+  function iconSrc(name) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ICONS[name]); }
 
   // New sections
   function section(id, title, before) {
@@ -877,13 +924,14 @@
   }
 
   cards(section('stack', 'Tech Stack', 'projects'), Object.keys(ME.stack), function (c, group) {
-    var tags = el('ul', 'tags');
+    var tags = el('ul', 'tags x-stack');
     ME.stack[group].forEach(function (s) {
       var li = el('li', 'tag x-tech');
       if (ICONS[s]) {
         var i = el('img');
-        i.src = ICONS[s];
+        i.src = iconSrc(s);
         i.alt = '';
+        i.loading = 'lazy';
         i.onerror = function () { this.remove(); };
         li.appendChild(i);
       }
@@ -925,20 +973,17 @@
   var wrap = el('div', 'container x-layout');
   var left = el('div', 'x-main');
   var side = el('aside', 'x-side');
-  var skills = section('skills', 'Skills', 'contact');
-  var list = el('ul', 'tags');
-  ME.skills.forEach(function (s) { list.appendChild(el('li', 'tag', s)); });
-  skills.appendChild(list);
   var refs = section('references', 'References', 'contact');
   refs.appendChild(el('p', '', 'Available upon request.'));
-  ['about', 'experience', 'projects', 'other-projects', 'activity'].forEach(function (id) {
+  ['about', 'experience', 'activity'].forEach(function (id) {
     var n = document.getElementById(id); if (n) left.appendChild(n);
   });
-  ['stack', 'education', 'skills', 'certificates', 'awards', 'learning', 'recommendations', 'references'].forEach(function (id) {
+  ['stack', 'education', 'certificates', 'awards', 'learning', 'recommendations', 'references'].forEach(function (id) {
     var n = document.getElementById(id); if (n) side.appendChild(n);
   });
   wrap.append(left, side);
   document.getElementById('contact').before(wrap);
+  wrap.after(document.getElementById('projects'), document.getElementById('other-projects'));
 
   // Code links on project cards
   document.querySelectorAll('.project-card').forEach(function (p) {
@@ -946,8 +991,13 @@
     if (url) p.querySelector('.project-footer').append(' · ', link('View code', url, 'link-visit'));
   });
 
-  // Chat widget: preset answers, and typed messages emailed through formsubmit.co
+  // ===== Chat widget =====
+  // Step 1: visitor enters first name, last name, email and taps Continue.
+  // Step 2: chat opens. Preset questions are answered instantly; typed messages are
+  // emailed through formsubmit.co (and sent to Telegram if TELEGRAM is filled in).
   var myName = document.getElementById('hero-title').textContent;
+  var myFirst = myName.split(' ')[0];
+
   function texts(sel) {
     return Array.prototype.map.call(document.querySelectorAll(sel), function (n) { return n.textContent.trim(); }).join(', ');
   }
@@ -958,24 +1008,63 @@
     'Tell me about your work experience': function () { return texts('#experience .tl-company'); },
     'What projects have you built?': function () { return texts('.project-name'); }
   };
+
+  var visitor = null; // { first, last, email }
+
   var panel = el('div', 'x-chat');
   panel.hidden = true;
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-label', 'Chat with ' + myName);
 
+  // Header
   var head = el('div', 'c-head');
+  var avwrap = el('span', 'c-avwrap');
   var avatar = el(ME.photo ? 'img' : 'span', 'c-avatar', ME.photo ? '' : 'MA');
   if (ME.photo) { avatar.src = ME.photo; avatar.alt = ''; }
+  avwrap.append(avatar, el('span', 'c-dot'));
   var who = el('div', 'c-who');
-  who.append(el('strong', '', myName), el('small', '', 'Leave me a message'));
+  who.append(el('strong', '', myName), el('small', '', 'Online'));
   var close = el('button', 'c-close', '×');
   close.type = 'button';
   close.setAttribute('aria-label', 'Close chat');
-  head.append(avatar, who, close);
+  head.append(avwrap, who, close);
+
+  // Step 1 view: details form
+  var intro = el('form', 'c-intro');
+  intro.noValidate = true;
+  function field(label, type, name, auto) {
+    var wrapL = el('label', 'c-field', label);
+    var inp = el('input');
+    inp.type = type;
+    inp.name = name;
+    inp.required = true;
+    inp.autocomplete = auto;
+    wrapL.appendChild(inp);
+    return { wrap: wrapL, input: inp };
+  }
+  var fFirst = field('First name', 'text', 'first', 'given-name');
+  var fLast = field('Last name', 'text', 'last', 'family-name');
+  var fEmail = field('Email', 'email', 'email', 'email');
+  var row = el('div', 'c-row');
+  row.append(fFirst.wrap, fLast.wrap);
+  var introError = el('p', 'c-error');
+  introError.setAttribute('role', 'alert');
+  var go = el('button', 'btn btn-primary c-continue', 'Continue');
+  go.type = 'submit';
+  intro.append(
+    el('h3', '', 'Before we chat'),
+    el('p', '', 'Tell me who you are so I know who to reply to.'),
+    row, fEmail.wrap, introError, go
+  );
+
+  // Step 2 view: chat
+  var chatView = el('div', 'c-chatview');
+  chatView.hidden = true;
 
   var log = el('div', 'c-body');
   log.setAttribute('aria-live', 'polite');
-  log.appendChild(el('p', 'c-hello', 'Hi! Ask me anything about myself.'));
+  var hello = el('p', 'c-hello');
+  log.appendChild(hello);
   function bubble(text, mine) {
     var b = el('p', mine ? 'c-msg c-me' : 'c-msg', text);
     log.appendChild(b);
@@ -989,71 +1078,112 @@
     log.appendChild(b);
   });
 
-  var visitor = '';
+  var change = el('button', 'c-change', 'Change my details');
+  change.type = 'button';
   var form = el('form', 'c-form');
   var input = el('input', 'c-input');
+  input.type = 'text';
+  input.placeholder = 'Ask something about ' + myFirst + '…';
+  input.setAttribute('aria-label', 'Type your message');
   var send = el('button', 'c-send');
   send.type = 'submit';
   send.setAttribute('aria-label', 'Send');
   send.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>';
-  var change = el('button', 'c-change', 'Change email');
-  change.type = 'button';
-  change.hidden = true;
-  function mode() {
-    input.type = visitor ? 'text' : 'email';
-    input.placeholder = visitor ? 'Type your message…' : 'Enter your email first…';
-    input.setAttribute('aria-label', input.placeholder);
-    input.value = '';
-    change.hidden = !visitor;
-  }
-  mode();
-  change.addEventListener('click', function () { visitor = ''; mode(); input.focus(); });
   form.append(input, send);
+  chatView.append(log, change, form);
+  if (ME.messenger) chatView.appendChild(link('Or message me on Messenger', 'https://m.me/' + ME.messenger, 'c-change'));
+
+  panel.append(head, intro, chatView);
+
+  function showChat() {
+    intro.hidden = true;
+    chatView.hidden = false;
+    hello.textContent = 'Hi ' + visitor.first + '! Ask me anything about myself.';
+    input.focus();
+  }
+  function showIntro() {
+    chatView.hidden = true;
+    intro.hidden = false;
+    fFirst.input.focus();
+  }
+
+  intro.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var first = fFirst.input.value.trim();
+    var last = fLast.input.value.trim();
+    var email = fEmail.input.value.trim();
+    if (!first || !last || !email) {
+      introError.textContent = 'Please fill in all fields.';
+      return;
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      introError.textContent = 'Please enter a valid email address.';
+      return;
+    }
+    introError.textContent = '';
+    visitor = { first: first, last: last, email: email };
+    showChat();
+  });
+  change.addEventListener('click', showIntro);
+
+  function sendEmail(text) {
+    return fetch('https://formsubmit.co/ajax/' + ME.email, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        name: visitor.first + ' ' + visitor.last,
+        email: visitor.email,
+        message: text,
+        _subject: 'Portfolio chat: ' + visitor.first + ' ' + visitor.last,
+        _replyto: visitor.email,
+        _template: 'table'
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      return String(d.success) === 'true';
+    }).catch(function () { return false; });
+  }
+  function sendTelegram(text) {
+    if (!TELEGRAM.token || !TELEGRAM.chatId) return Promise.resolve(false);
+    var msg = 'Portfolio chat\nFrom: ' + visitor.first + ' ' + visitor.last + '\nEmail: ' + visitor.email + '\n\n' + text;
+    return fetch('https://api.telegram.org/bot' + TELEGRAM.token + '/sendMessage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TELEGRAM.chatId, text: msg })
+    }).then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var text = input.value.trim();
-    if (!text || send.disabled) return;
-    if (!visitor) {
-      if (!input.checkValidity() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(text)) {
-        bubble('Please enter a valid email address.');
-        return;
-      }
-      visitor = text;
-      mode();
-      bubble(visitor, true);
-      bubble('Thanks! Now type your message.');
-      return;
-    }
+    if (!text || send.disabled || !visitor) return;
     send.disabled = true;
     input.value = '';
     bubble(text, true);
     var status = bubble('Sending…');
-    fetch('https://formsubmit.co/ajax/' + ME.email, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ email: visitor, message: text, _subject: 'Portfolio chat message' })
-    }).then(function (r) { return r.json(); }).then(function (d) {
-      if (String(d.success) !== 'true') throw new Error();
-      status.textContent = 'Sent! I will reply to ' + visitor + '.';
-    }).catch(function () {
-      status.textContent = 'Not sent. Please email ' + ME.email;
-      input.value = text;
-    }).then(function () { send.disabled = false; });
+    Promise.all([sendEmail(text), sendTelegram(text)]).then(function (res) {
+      if (res[0] || res[1]) {
+        status.textContent = 'Sent! I will reply to ' + visitor.email + '.';
+      } else {
+        status.textContent = 'Not sent. Please email ' + ME.email;
+        input.value = text;
+      }
+      send.disabled = false;
+    });
   });
-  panel.append(head, log, change, form);
-  if (ME.messenger) panel.appendChild(link('Or message me on Messenger', 'https://m.me/' + ME.messenger, 'c-change'));
+
   var open = el('button', 'btn btn-primary x-chat-btn', 'Chat with me');
   open.type = 'button';
   open.setAttribute('aria-expanded', 'false');
-  open.addEventListener('click', function () {
-    toggleChat(true);
-  });
+  open.addEventListener('click', function () { toggleChat(true); });
   function toggleChat(show) {
     panel.hidden = !show;
     open.hidden = show;
     open.setAttribute('aria-expanded', String(show));
-    (show ? input : open).focus();
+    if (show) {
+      (visitor ? input : fFirst.input).focus();
+    } else {
+      open.focus();
+    }
   }
   close.addEventListener('click', function () { toggleChat(false); });
   panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleChat(false); });
