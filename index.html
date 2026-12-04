@@ -984,27 +984,32 @@
       return r.json();
     }, function (e) { clearTimeout(timer); throw e; });
   }
+  // Your own data file, refreshed by the GitHub Action in your profile repo (see setup steps).
+  var ACTIVITY_URL = 'https://raw.githubusercontent.com/' + ME.github + '/' + ME.github + '/HEAD/github-activity.json';
   function loadDays(key) {
     var user = encodeURIComponent(ME.github);
-    return getJSON('https://github-contributions-api.jogruber.de/v4/' + user + '?y=' + key)
-      .then(function (d) {
-        var a = (d && d.contributions) || [];
-        if (!a.length) throw new Error('empty');
-        return a;
-      })
-      .catch(function (err) {
-        if (key !== 'last') throw err;
-        return getJSON('https://github-contributions-api.deno.dev/' + user + '.json').then(function (d) {
-          var a = [].concat.apply([], (d && d.contributions) || []).map(function (c) {
-            return { date: c.date, count: c.contributionCount, level: LEVELS[c.contributionLevel] || 0 };
-          });
-          if (!a.length) throw new Error('empty');
-          return a;
-        });
-      })
-      .then(function (a) {
-        return a.slice().sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
+    function nonEmpty(a) { if (!a || !a.length) throw new Error('empty'); return a; }
+    // 1) your own data file (written by the GitHub Action)
+    function own() {
+      return getJSON(ACTIVITY_URL).then(function (d) { return nonEmpty(d && d[key] && d[key].days); });
+    }
+    // 2) public contributions API
+    function api() {
+      return getJSON('https://github-contributions-api.jogruber.de/v4/' + user + '?y=' + key)
+        .then(function (d) { return nonEmpty(d && d.contributions); });
+    }
+    // 3) second public API (last year only)
+    function api2() {
+      if (key !== 'last') return Promise.reject(new Error('no fallback'));
+      return getJSON('https://github-contributions-api.deno.dev/' + user + '.json').then(function (d) {
+        return nonEmpty([].concat.apply([], (d && d.contributions) || []).map(function (c) {
+          return { date: c.date, count: c.contributionCount, level: LEVELS[c.contributionLevel] || 0 };
+        }));
       });
+    }
+    return own().catch(api).catch(api2).then(function (a) {
+      return a.slice().sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
+    });
   }
 
   function buildGraph(days) {

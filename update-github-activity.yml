@@ -1,0 +1,29 @@
+name: Update GitHub activity
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'   # every 6 hours
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch contribution data
+        env:
+          # Uses GH_PAT if you added it (includes private contributions), otherwise the built-in token (public only)
+          GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
+          GH_USER: jezreelagapito2728
+        run: python3 .github/scripts/fetch_activity.py
+
+      - name: Save github-activity.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add github-activity.json
+          git diff --staged --quiet || (git commit -m "Update GitHub activity" && git push)
