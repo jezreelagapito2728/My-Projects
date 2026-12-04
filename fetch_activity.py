@@ -10,6 +10,14 @@ QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     contributionsCollection(from: $from, to: $to) {
+      totalCommitContributions
+      totalIssueContributions
+      totalPullRequestContributions
+      totalPullRequestReviewContributions
+      commitContributionsByRepository(maxRepositories: 100) {
+        repository { nameWithOwner url isPrivate }
+        contributions { totalCount }
+      }
       contributionCalendar {
         totalContributions
         weeks { contributionDays { date contributionCount contributionLevel } }
@@ -28,7 +36,9 @@ LEVELS = {
 }
 
 
-def fetch(start, end):
+def fetch_year(year, today):
+    start = dt.date(year, 1, 1)
+    end = min(dt.date(year, 12, 31), today)
     body = json.dumps({
         "query": QUERY,
         "variables": {
@@ -50,26 +60,48 @@ def fetch(start, end):
         data = json.load(res)
     if data.get("errors"):
         raise SystemExit(json.dumps(data["errors"]))
-    cal = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+
+    col = data["data"]["user"]["contributionsCollection"]
+    cal = col["contributionCalendar"]
     days = [
         {"date": d["date"], "count": d["contributionCount"], "level": LEVELS.get(d["contributionLevel"], 0)}
         for w in cal["weeks"]
         for d in w["contributionDays"]
+        if d["date"].startswith(str(year))
     ]
     days.sort(key=lambda d: d["date"])
-    return {"total": cal["totalContributions"], "days": days}
+
+    repos = sorted(
+        col["commitContributionsByRepository"],
+        key=lambda r: r["contributions"]["totalCount"],
+        reverse=True,
+    )
+    # Private repository names are never written to the file; they are only counted.
+    public = [
+        {"name": r["repository"]["nameWithOwner"], "url": r["repository"]["url"]}
+        for r in repos
+        if not r["repository"]["isPrivate"]
+    ]
+    private_count = sum(1 for r in repos if r["repository"]["isPrivate"])
+
+    return {
+        "total": cal["totalContributions"],
+        "days": days,
+        "commits": col["totalCommitContributions"],
+        "issues": col["totalIssueContributions"],
+        "prs": col["totalPullRequestContributions"],
+        "reviews": col["totalPullRequestReviewContributions"],
+        "repos": public,
+        "privateRepos": private_count,
+    }
 
 
 today = dt.datetime.utcnow().date()
-prev_year = today.year - 1
-
-out = {
-    "user": USER,
-    "last": fetch(today - dt.timedelta(days=364), today),
-    str(prev_year): fetch(dt.date(prev_year, 1, 1), dt.date(prev_year, 12, 31)),
-}
+out = {"user": USER}
+for year in (today.year, today.year - 1):
+    out[str(year)] = fetch_year(year, today)
 
 with open("github-activity.json", "w") as f:
     json.dump(out, f, separators=(",", ":"))
 
-print("Saved:", out["last"]["total"], "contributions in the last year")
+print("Saved:", {k: v["total"] for k, v in out.items() if k != "user"})

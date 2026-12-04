@@ -827,6 +827,12 @@
     '.gh-year{background:none;border:0;color:#9198a1;font:inherit;font-size:13px;padding:5px 14px;border-radius:6px;cursor:pointer}.gh-year:hover{color:#e6edf3}.gh-year.on{background:#1f6feb;color:#fff}',
     '.gh-msg{padding:28px 0;text-align:center;color:#9198a1;font-size:13px}.gh-msg a{color:#9198a1}.gh-msg a:hover{color:#e6edf3}',
     '.gh-retry{margin:12px 0 0;background:#21262d;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:6px 14px;font:inherit;cursor:pointer}',
+    '.gh{overflow:hidden}',
+    '.gh-ov{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;border-top:1px solid #30363d;margin:16px -16px -16px;padding:16px}',
+    '.gh-ov h4{font-size:14px;font-weight:500;color:#e6edf3;margin-bottom:12px}',
+    '.gh-ov-repos{font-size:14px;line-height:1.55;color:#e6edf3}.gh-ov-repos a{color:#4493f8;font-weight:600;text-decoration:none}.gh-ov-repos a:hover{text-decoration:underline}',
+    '.gh-radar{display:flex;justify-content:center}.gh-radar svg{width:100%;max-width:300px;height:auto}',
+    '@media(max-width:600px){.gh-ov{grid-template-columns:1fr}}',
   ].join('\n');
   document.head.appendChild(style);
 
@@ -941,15 +947,15 @@
     section('learning', 'Currently Learning', 'contact').appendChild(tags);
   }
 
-  // GitHub activity: a contribution graph drawn from your public GitHub data.
-  // Main source: github-contributions-api.jogruber.de. If it is down, the page
-  // automatically tries a second source (github-contributions-api.deno.dev).
+  // GitHub activity: calendar-year contribution graph + activity overview, like your GitHub profile.
+  // Main source: github-activity.json written by the GitHub Action in your profile repo.
+  // Backup (graph only): github-contributions-api.jogruber.de.
   var activity = section('activity', 'GitHub Activity', 'contact');
   var gh = el('div', 'gh');
   activity.appendChild(gh);
 
   var thisYear = new Date().getFullYear();
-  var yearList = [{ key: 'last', label: String(thisYear) }, { key: String(thisYear - 1), label: String(thisYear - 1) }];
+  var yearList = [thisYear, thisYear - 1].map(function (y) { return { key: String(y), label: String(y) }; });
   var ghTop = el('div', 'gh-top');
   var ghTitle = el('span', 'gh-title', 'Loading contributions…');
   var ghYears = el('div', 'gh-years');
@@ -972,9 +978,11 @@
     link('Learn how we count contributions', 'https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile/viewing-contributions-on-your-profile'),
     legend
   );
-  gh.append(ghTop, ghBody, ghFoot);
+  var ghOv = el('div');
+  gh.append(ghTop, ghBody, ghFoot, ghOv);
 
-  var LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
+  var ACTIVITY_URL = 'https://raw.githubusercontent.com/' + ME.github + '/' + ME.github + '/HEAD/github-activity.json';
+
   function getJSON(url) {
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : 0;
@@ -984,32 +992,37 @@
       return r.json();
     }, function (e) { clearTimeout(timer); throw e; });
   }
-  // Your own data file, refreshed by the GitHub Action in your profile repo (see setup steps).
-  var ACTIVITY_URL = 'https://raw.githubusercontent.com/' + ME.github + '/' + ME.github + '/HEAD/github-activity.json';
-  function loadDays(key) {
-    var user = encodeURIComponent(ME.github);
-    function nonEmpty(a) { if (!a || !a.length) throw new Error('empty'); return a; }
-    // 1) your own data file (written by the GitHub Action)
+  function nonEmpty(a) { if (!a || !a.length) throw new Error('empty'); return a; }
+
+  // Returns { days: [...], commits, issues, prs, reviews, repos, privateRepos } (overview fields only from your own file)
+  function loadYear(key) {
     function own() {
-      return getJSON(ACTIVITY_URL).then(function (d) { return nonEmpty(d && d[key] && d[key].days); });
-    }
-    // 2) public contributions API
-    function api() {
-      return getJSON('https://github-contributions-api.jogruber.de/v4/' + user + '?y=' + key)
-        .then(function (d) { return nonEmpty(d && d.contributions); });
-    }
-    // 3) second public API (last year only)
-    function api2() {
-      if (key !== 'last') return Promise.reject(new Error('no fallback'));
-      return getJSON('https://github-contributions-api.deno.dev/' + user + '.json').then(function (d) {
-        return nonEmpty([].concat.apply([], (d && d.contributions) || []).map(function (c) {
-          return { date: c.date, count: c.contributionCount, level: LEVELS[c.contributionLevel] || 0 };
-        }));
+      return getJSON(ACTIVITY_URL).then(function (d) {
+        var e = d && d[key];
+        nonEmpty(e && e.days);
+        return e;
       });
     }
-    return own().catch(api).catch(api2).then(function (a) {
-      return a.slice().sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
-    });
+    function api() {
+      return getJSON('https://github-contributions-api.jogruber.de/v4/' + encodeURIComponent(ME.github) + '?y=' + key)
+        .then(function (d) { return { days: nonEmpty(d && d.contributions) }; });
+    }
+    return own().catch(api);
+  }
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // Every day from Jan 1 to Dec 31 (days with no data, including the future, are empty squares)
+  function fullYear(year, days) {
+    var map = {};
+    days.forEach(function (d) { map[d.date] = d; });
+    var out = [], dt = new Date(year, 0, 1);
+    while (dt.getFullYear() === year) {
+      var k = year + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate());
+      var e = map[k];
+      out.push({ date: k, count: e ? e.count : 0, level: e ? (e.level | 0) : 0 });
+      dt.setDate(dt.getDate() + 1);
+    }
+    return out;
   }
 
   function buildGraph(days) {
@@ -1026,8 +1039,7 @@
       var dt = new Date(d.date + 'T00:00:00');
       var w = Math.floor((i + lead) / 7);
       total += d.count;
-      var startsMonth = (i === 0 && dt.getDate() <= 10) || dt.getDate() === 1;
-      if (startsMonth && w - lastWeek >= 3) {
+      if (dt.getDate() === 1 && w - lastWeek >= 3 || i === 0) {
         var lab = el('span', '', dt.toLocaleString('en-US', { month: 'short' }));
         lab.style.gridColumn = String(w + 1);
         months.appendChild(lab);
@@ -1054,6 +1066,78 @@
     return { node: scroll, total: total };
   }
 
+  // Radar chart: Code review (top), Issues (right), Pull requests (bottom), Commits (left)
+  function buildRadar(e) {
+    var NS = 'http://www.w3.org/2000/svg';
+    function s(tag, attrs, text) {
+      var n = document.createElementNS(NS, tag);
+      Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+      if (text) n.textContent = text;
+      return n;
+    }
+    var items = [
+      { name: 'Code review', v: e.reviews | 0, dx: 0, dy: -1 },
+      { name: 'Issues', v: e.issues | 0, dx: 1, dy: 0 },
+      { name: 'Pull requests', v: e.prs | 0, dx: 0, dy: 1 },
+      { name: 'Commits', v: e.commits | 0, dx: -1, dy: 0 }
+    ];
+    var total = items.reduce(function (a, i) { return a + i.v; }, 0);
+    if (!total) return null;
+    var max = Math.max.apply(null, items.map(function (i) { return i.v; }));
+    var cx = 150, cy = 125, R = 82;
+    var svg = s('svg', { viewBox: '0 0 300 250', role: 'img', 'aria-label': 'Contribution breakdown' });
+    svg.appendChild(s('line', { x1: cx, y1: cy - R, x2: cx, y2: cy + R, stroke: '#3fb950', 'stroke-width': 2 }));
+    svg.appendChild(s('line', { x1: cx - R, y1: cy, x2: cx + R, y2: cy, stroke: '#3fb950', 'stroke-width': 2 }));
+    var pts = items.map(function (i) {
+      var len = R * i.v / max;
+      return [cx + i.dx * len, cy + i.dy * len];
+    });
+    svg.appendChild(s('polygon', {
+      points: pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' '),
+      fill: 'rgba(46,160,67,.55)', stroke: '#3fb950', 'stroke-width': 2, 'stroke-linejoin': 'round'
+    }));
+    items.forEach(function (i, idx) {
+      if (i.v > 0) svg.appendChild(s('circle', { cx: pts[idx][0], cy: pts[idx][1], r: 4, fill: '#e6edf3', stroke: '#3fb950', 'stroke-width': 2 }));
+      var anchor = i.dx > 0 ? 'start' : i.dx < 0 ? 'end' : 'middle';
+      var x = cx + i.dx * (R + (i.dx ? 10 : 0));
+      var y = i.dy < 0 ? cy - R - 10 : i.dy > 0 ? cy + R + 18 : cy + 4;
+      var pct = Math.round(i.v / total * 100);
+      var base = { x: x, y: y, fill: '#9198a1', 'font-size': 12, 'text-anchor': anchor, 'font-family': 'Inter,system-ui,sans-serif' };
+      svg.appendChild(s('text', base, i.name));
+      if (pct >= 1) svg.appendChild(s('text', Object.assign({}, base, { y: y - 15 }), pct + '%'));
+    });
+    return svg;
+  }
+
+  function buildOverview(e) {
+    if (!e || e.commits === undefined) return null;
+    var wrap = el('div', 'gh-ov');
+    var left = el('div');
+    left.appendChild(el('h4', '', 'Activity overview'));
+    var repos = e.repos || [];
+    var count = repos.length + (e.privateRepos | 0);
+    if (count) {
+      var p = el('p', 'gh-ov-repos');
+      var shown = repos.slice(0, 3);
+      var others = count - shown.length;
+      p.append('Contributed to ');
+      shown.forEach(function (r, i) {
+        p.appendChild(link(r.name, r.url));
+        if (i < shown.length - 1) p.append(others === 0 && i === shown.length - 2 ? ' and ' : ', ');
+      });
+      if (others > 0) p.append((shown.length ? ' and ' : '') + others + ' ' + (shown.length ? 'other ' : '') + (others === 1 ? 'repository' : 'repositories'));
+      left.appendChild(p);
+    }
+    wrap.appendChild(left);
+    var radar = buildRadar(e);
+    if (radar) {
+      var r = el('div', 'gh-radar');
+      r.appendChild(radar);
+      wrap.appendChild(r);
+    }
+    return wrap;
+  }
+
   var graphToken = 0;
   function loadGraph(year) {
     var token = ++graphToken;
@@ -1061,14 +1145,21 @@
     ghTitle.textContent = 'Loading contributions…';
     ghFoot.hidden = true;
     ghBody.textContent = '';
-    loadDays(year.key).then(function (days) {
+    ghOv.textContent = '';
+    loadYear(year.key).then(function (e) {
       if (token !== graphToken) return;
-      var g = buildGraph(days);
-      ghTitle.textContent = g.total.toLocaleString('en-US') + ' contributions in ' + (year.key === 'last' ? 'the last year' : year.key);
+      var g = buildGraph(fullYear(Number(year.key), e.days));
+      ghTitle.textContent = g.total.toLocaleString('en-US') + ' contributions in ' + year.key;
       ghBody.textContent = '';
       ghBody.appendChild(g.node);
       ghFoot.hidden = false;
-      g.node.scrollLeft = g.node.scrollWidth; // show the most recent weeks first
+      var ov = buildOverview(e);
+      if (ov) ghOv.appendChild(ov);
+      // show the current month first for this year, the start for past years
+      if (year.key === String(thisYear)) {
+        var frac = (new Date().getMonth() + 0.5) / 12;
+        g.node.scrollLeft = Math.max(0, g.node.scrollWidth * frac - g.node.clientWidth / 2);
+      }
     }).catch(function () {
       if (token !== graphToken) return;
       ghTitle.textContent = 'GitHub activity';
