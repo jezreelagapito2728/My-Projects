@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Mark Artjezreel Agapito — Full Stack Developer</title>
   <meta name="description" content="Portfolio of Mark Artjezreel Agapito, a Full Stack Developer building web and mobile applications with Flutter, PHP, MySQL and JavaScript.">
   <meta name="author" content="Mark Artjezreel Agapito">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#0c0c0e">
   <meta name="color-scheme" content="light dark">
 
   <meta property="og:type" content="website">
@@ -109,7 +109,7 @@
 
     /* ───────── HERO ───────── */
     .hero { padding: clamp(48px, 8vw, 104px) 0 clamp(48px, 7vw, 88px); background: radial-gradient(900px 380px at 85% -10%, var(--accent-soft), transparent 70%), var(--bg); border-bottom: 1px solid var(--border); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
     .status { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
     .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
     h1 { font-size: clamp(34px, 6.2vw, 64px); line-height: 1.08; font-weight: 800; letter-spacing: -.03em; color: var(--heading); }
@@ -124,7 +124,7 @@
     .socials a:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
     .socials svg { width: 19px; height: 19px; fill: currentColor; }
 
-    .portrait { justify-self: end; width: 100%; max-width: 320px; }
+    .portrait { justify-self: end; align-self: start; width: 100%; max-width: 320px; margin-top: 0; }
     .portrait-img { position: relative; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
     .portrait-img img { width: 100%; height: auto; object-fit: contain; }
     .portrait-img.empty { aspect-ratio: 4 / 5; }
@@ -661,7 +661,7 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* Theme (follows system by default, remembers choice) */
+  /* Theme (dark by default, remembers choice) */
   var root = document.documentElement;
   var themeBtn = document.getElementById('themeBtn');
   function setTheme(t) {
@@ -671,8 +671,7 @@
     if (m) m.content = t === 'dark' ? '#0c0c0e' : '#fafafa';
   }
   var saved; try { saved = localStorage.getItem('theme'); } catch (e) {}
-  var prefersDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-  setTheme(saved ? saved : (prefersDark ? 'dark' : 'light'));
+  setTheme(saved === 'light' ? 'light' : 'dark');
   themeBtn.addEventListener('click', function () {
     var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     setTheme(t);
